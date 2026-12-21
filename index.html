@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qwen — Интеллект нового поколения</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{--bg:#050507;--s:rgba(255,255,255,.035);--s2:rgba(255,255,255,.055);--b:rgba(255,255,255,.08);--bh:rgba(255,255,255,.18);--t:#f5f5f7;--m:#9a9aa6;--v:#7c5cff;--c:#22d3ee;--g:linear-gradient(120deg,#a78bfa,#7c5cff 38%,#22d3ee)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0}
+main{position:relative;z-index:1}.container{width:min(1180px,100% - 40px);margin:auto}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.js .reveal{opacity:0}.section-title{font-size:clamp(2rem,4.6vw,3.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.section-lead{margin-top:16px;color:var(--m);font-size:clamp(.98rem,1.5vw,1.1rem);max-width:560px}
+.section-head{margin-bottom:clamp(36px,5vw,60px)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(88px,13vh,160px) 20px 90px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 22%,rgba(5,5,7,.92),transparent 70%);z-index:-1}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border:1px solid var(--b);border-radius:999px;background:rgba(255,255,255,.03);backdrop-filter:blur(12px);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#c9c9d6;margin-bottom:24px}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.3;transform:scale(.7)}}
+.hero-title{font-size:clamp(2.35rem,6.6vw,4.5rem);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.lm{display:block;overflow:hidden;padding-bottom:.06em}.li{display:block}.js .hero-title .li{transform:translateY(112%)}
+.hero-sub{margin-top:20px;font-size:clamp(1rem,2vw,1.3rem);font-weight:300;color:#b6b6c4}
+.hero-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border-radius:999px;font-size:.98rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.3s}
+.btn-primary{background:var(--g);color:#050507;box-shadow:0 10px 40px -12px rgba(124,92,255,.85)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 55px -12px #7c5cff}
+.btn-ghost{background:rgba(255,255,255,.045);border-color:var(--b);backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.scroll-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:1px;height:50px;background:linear-gradient(transparent,rgba(255,255,255,.35));overflow:hidden}
+.scroll-hint::after{content:"";position:absolute;left:-1px;width:3px;height:16px;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);animation:sd 2s infinite}
+@keyframes sd{0%{transform:translateY(-20px);opacity:0}25%{opacity:1}100%{transform:translateY(56px);opacity:0}}
+.bento{padding:clamp(80px,11vw,130px) 0}.bento-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{position:relative;grid-column:span 3;padding:clamp(24px,3vw,34px);border-radius:26px;background:var(--s);border:1px solid var(--b);backdrop-filter:blur(20px) saturate(140%);overflow:hidden;transition:.4s}
+.card:hover{border-color:var(--bh);background:var(--s2);transform:translateY(-5px)}
+.card-wide{grid-column:span 6;display:flex;align-items:center;gap:40px}
+.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(150deg,rgba(124,92,255,.22),rgba(34,211,238,.12));border:1px solid rgba(255,255,255,.1);margin-bottom:20px;color:#c4b5fd}
+.card-icon svg{width:22px;height:22px}.card h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+.card p{color:var(--m);font-size:.95rem;line-height:1.65}.card-wide-text{flex:1 1 55%}
+.mini-chart{flex:1 1 40%;display:flex;align-items:flex-end;gap:8px;height:140px}
+.mini-chart span{flex:1;height:var(--h,40%);border-radius:8px 8px 5px 5px;background:linear-gradient(180deg,#7c5cff,#22d3ee);animation:bg 3s infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bg{from{transform:scaleY(.55);opacity:.45}to{transform:scaleY(1);opacity:.95}}
+.demo{padding:clamp(60px,9vw,110px) 0}.demo-window{border-radius:22px;border:1px solid var(--b);background:rgba(255,255,255,.028);backdrop-filter:blur(24px);overflow:hidden;box-shadow:0 40px 80px -50px #000}
+.win-bar{display:flex;align-items:center;padding:13px 18px;border-bottom:1px solid var(--b);background:rgba(255,255,255,.02)}
+.dots{display:flex;gap:7px}.dot{width:10px;height:10px;border-radius:50%;background:#26262e}
+.tabs{display:flex;gap:3px;margin-left:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--b);overflow-x:auto}
+.tab{border:0;background:none;padding:8px 18px;border-radius:999px;font-size:.85rem;color:var(--m);cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(120deg,#7c5cff,#22d3ee);color:#050507;font-weight:600}
+.win-body{padding:24px;min-height:340px}.panel{display:none}.panel.active{display:block}
+pre.code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;line-height:1.75;color:#c9c9d4;overflow-x:auto}
+.line{display:block}.tok-k{color:#c084fc}.tok-s{color:#22d3ee}.tok-c{color:#5c5c6b;font-style:italic}.tok-f{color:#7dd3fc}.tok-n{color:#f0abfc}
+.chat{display:flex;flex-direction:column;gap:14px}
+.bubble{padding:14px 18px;border-radius:18px;font-size:.93rem;line-height:1.6;max-width:min(80%,620px)}
+.bubble.user{align-self:flex-end;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.3);margin-left:auto}
+.bubble.ai{background:rgba(255,255,255,.045);border:1px solid var(--b)}
+.ai-tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:8px;font-weight:600}
+.bubble.ai p{color:#cfcfda;font-size:.92rem}.bubble.ai p+p{margin-top:8px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
+.bar{flex:1;position:relative;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,#7c5cff,#22d3ee);transform-origin:bottom}
+.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--m)}
+.bar::after{content:attr(data-val);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:600;color:#dcdce6}
+.chart-summary{display:flex;gap:24px;flex-wrap:wrap;margin-top:48px;padding-top:20px;border-top:1px solid var(--b);font-size:.9rem;color:var(--m)}
+.chart-summary b{display:block;font-size:1.4rem;font-weight:700;color:var(--t)}
+.stats{padding:clamp(70px,10vw,110px) 0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px}
+.stat{padding-left:20px;border-left:1px solid var(--b)}
+.stat-num{display:flex;align-items:baseline;gap:4px;font-size:clamp(2.4rem,5.5vw,3.5rem);font-weight:700;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-num .unit{font-size:.42em;font-weight:600}.stat-label{margin-top:10px;color:var(--m);font-size:.9rem}
+.cta{position:relative;padding:clamp(100px,15vw,170px) 20px;text-align:center;overflow:hidden}
+.cta-glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,120vw);height:min(700px,90vw);background:radial-gradient(ellipse,rgba(124,92,255,.22),rgba(34,211,238,.08) 42%,transparent 68%);filter:blur(30px);z-index:-1}
+.cta h2{font-size:clamp(2rem,5.4vw,4rem);font-weight:700;letter-spacing:-.045em;line-height:1.06}
+.cta p{margin-top:18px;color:var(--m)}.cta .btn{margin-top:32px}
+footer{border-top:1px solid var(--b);padding:34px 0;position:relative;z-index:1}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;color:#6e6e7c}
+.foot nav{display:flex;gap:22px}.foot-brand{display:flex;align-items:center;gap:9px;font-weight:600;color:#a9a9b8}
+.foot-brand i{width:16px;height:16px;border-radius:5px;background:var(--g);display:block}
+@media(max-width:920px){.bento-grid{grid-template-columns:1fr}.card,.card-wide{grid-column:span 1}.card-wide{flex-direction:column;align-items:stretch}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hero-actions{width:100%;flex-direction:column}.hero-actions .btn{width:100%}.win-body{min-height:280px}pre.code{font-size:.72rem}.stats-grid{grid-template-columns:1fr}.foot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+<div>
+<div class="badge"><span class="dot-live"></span>Qwen 3 · доступно сейчас</div>
+<h1 class="hero-title">
+<span class="lm"><span class="li">Qwen.</span></span>
+<span class="lm"><span class="li grad">Интеллект нового</span></span>
+<span class="lm"><span class="li grad">поколения</span></span>
+</h1>
+<p class="hero-sub">Быстрее. Точнее. Без границ.</p>
+<div class="hero-actions">
+<a href="https://app.provod.ai/register?ref=Y7NZZ2KQ" target="_blank" rel="noopener" class="btn btn-primary">Попробовать бесплатно</a>
+<a href="#demo" class="btn btn-ghost">Смотреть демо</a>
+</div>
+</div>
+<div class="scroll-hint" aria-hidden="true"></div>
+</section>
+<section class="bento" id="features">
+<div class="container">
+<div class="section-head">
+<h2 class="section-title reveal">Возможности,<br>которые меняют правила</h2>
+<p class="section-lead reveal">Одна модель — от написания кода до аналитики данных. Всё в одном интерфейсе.</p>
+</div>
+<div class="bento-grid">
+<article class="card reveal">
+<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 6 4 12 9 18"/><polyline points="15 6 20 12 15 18"/></svg></div>
+<h3>Генерация и анализ кода</h3>
+<p>Пишет, объясняет и рефакторит код любой сложности. Находит ошибки и покрывает решение тестами — за секунды.</p>
+</article>
+<article class="card reveal">
+<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+<h3>Текст, изображения, видео</h3>
+<p>Понимает контекст документов, читает графики и таблицы, распознаёт объекты на видео и отвечает строго по файлам.</p>
+</article>
+<article class="card card-wide reveal">
+<div class="card-wide-text">
+<div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg></div>
+<h3>Мгновенные ответы. Большие объёмы данных.</h3>
+<p>Контекстное окно 256K токенов: загружайте книги, репозитории и базы знаний. Ответ приходит мгновенно.</p>
+</div>
+<div class="mini-chart" aria-hidden="true">
+<span style="--h:38%;--d:0s"></span><span style="--h:58%;--d:.15s"></span><span style="--h:44%;--d:.3s"></span><span style="--h:76%;--d:.45s"></span><span style="--h:52%;--d:.6s"></span><span style="--h:92%;--d:.75s"></span><span style="--h:66%;--d:.9s"></span><span style="--h:84%;--d:1s"></span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="demo" id="demo">
+<div class="container">
+<div class="section-head">
+<h2 class="section-title reveal">Посмотрите, как это работает</h2>
+<p class="section-lead reveal">Живой пример: код, диалог и аналитика данных — в одном окне.</p>
+</div>
+<div class="demo-window reveal">
+<div class="win-bar">
+<div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<div class="tabs">
+<button class="tab active" data-tab="code">Код</button>
+<button class="tab" data-tab="text">Текст</button>
+<button class="tab" data-tab="data">Аналитика</button>
+</div>
+</div>
+<div class="win-body">
+<div class="panel active" data-panel="code">
+<pre class="code"><code><span class="line"><span class="tok-c"># Генерация алгоритма за один запрос</span></span><span class="line"><span class="tok-k">from</span> qwen <span class="tok-k">import</span> Qwen</span><span class="line">client = Qwen(model=<span class="tok-s">"qwen-max"</span>)</span><span class="line"><span class="tok-k">def</span> <span class="tok-f">quicksort</span>(arr):</span><span class="line">    <span class="tok-k">if</span> len(arr) &lt;= <span class="tok-n">1</span>: <span class="tok-k">return</span> arr</span><span class="line">    p = arr[len(arr)//<span class="tok-n">2</span>]</span><span class="line">    <span class="tok-k">return</span> quicksort([x <span class="tok-k">for</span> x <span class="tok-k">in</span> arr <span class="tok-k">if</span> x&lt;p]) + [x <span class="tok-k">for</span> x <span class="tok-k">in</span> arr <span class="tok-k">if</span> x==p] + quicksort([x <span class="tok-k">for</span> x <span class="tok-k">in</span> arr <span class="tok-k">if</span> x&gt;p])</span><span class="line"><span class="tok-c"># ✓ Готово за 0.8 сек</span></span></code></pre>
+</div>
+<div class="panel" data-panel="text">
+<div class="chat">
+<div class="line bubble user">Сократи отчёт до 5 тезисов и выдели риски</div>
+<div class="line bubble ai"><span class="ai-tag">Qwen</span><p><strong>1.</strong> Выручка выросла на 24% год к году.</p><p><strong>2.</strong> Маржинальность снизилась на 3,1 п.п.</p><p><strong>3.</strong> Риск: 41% выручки на трёх клиентах.</p><p><strong>4.</strong> Риск: кассовый разрыв в Q3.</p></div>
+<div class="line bubble user">Добавь план снижения рисков на 90 дней</div>
+<div class="line bubble ai"><span class="ai-tag">Qwen</span><p>Готово: 3 инициативы и контрольные точки по неделям.</p></div>
+</div>
+</div>
+<div class="panel" data-panel="data">
+<div class="chart">
+<div class="line bar" data-val="42K" style="height:38%"><span>Q1</span></div>
+<div class="line bar" data-val="68K" style="height:58%"><span>Q2</span></div>
+<div class="line bar" data-val="54K" style="height:46%"><span>Q3</span></div>
+<div class="line bar" data-val="91K" style="height:78%"><span>Q4</span></div>
+<div class="line bar" data-val="112K" style="height:95%"><span>Q2'</span></div>
+</div>
+<div class="chart-summary">
+<div class="line"><b>+38%</b>рост квартал к кварталу</div>
+<div class="line"><b>98.7%</b>точность прогноза</div>
+<div class="line"><b>1.2 с</b>обработка 12 000 строк</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="stats">
+<div class="container">
+<h2 class="section-title reveal">Скорость, которую видно сразу</h2>
+<div class="stats-grid">
+<div class="stat reveal"><div class="stat-num"><span data-count="0.8" data-dec="1">0.0</span><span class="unit">с</span></div><div class="stat-label">среднее время первого ответа</div></div>
+<div class="stat reveal"><div class="stat-num"><span data-count="256" data-dec="0">0</span><span class="unit">K</span></div><div class="stat-label">токенов контекстного окна</div></div>
+<div class="stat reveal"><div class="stat-num"><span data-count="98.7" data-dec="1">0.0</span><span class="unit">%</span></div><div class="stat-label">точность на бенчмарках</div></div>
+<div class="stat reveal"><div class="stat-num"><span data-count="119" data-dec="0">0</span><span class="unit">+</span></div><div class="stat-label">языков и моделей</div></div>
+</div>
+</div>
+</section>
+<section class="cta" id="cta">
+<div class="cta-glow" aria-hidden="true"></div>
+<h2 class="reveal">Начни создавать<br>с Qwen уже сегодня</h2>
+<p class="reveal">Бесплатно. Без банковской карты. Прямо в браузере.</p>
+<div class="reveal"><a href="https://app.provod.ai/register?ref=Y7NZZ2KQ" target="_blank" rel="noopener" class="btn btn-primary">Запустить Qwen</a></div>
+</section>
+</main>
+<footer>
+<div class="container foot">
+<div class="foot-brand"><i></i> Qwen</div>
+<nav><a href="#features">Возможности</a><a href="#demo">Демо</a><a href="#cta">Начать</a></nav>
+<div>© 2025 Qwen</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const hasG=typeof gsap!=='undefined';
+if(!hasG){document.documentElement.classList.remove('js');document.querySelectorAll('.reveal').forEach(e=>e.style.opacity=1)}
+else if(typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
+const cv=document.getElementById('gl'),rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+rd.setPixelRatio(Math.min(devicePixelRatio||1,2));rd.setSize(innerWidth,innerHeight,false);
+const sc=new THREE.Scene(),CZ=6.5,cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);cam.position.set(0,0,CZ);
+const gr=new THREE.Group();sc.add(gr);
+const cm=new THREE.ShaderMaterial({uniforms:{uT:{value:0},cA:{value:new THREE.Color('#7c5cff')},cB:{value:new THREE.Color('#22d3ee')}},vertexShader:'uniform float uT;varying vec3 vN;varying vec3 vP;void main(){vec3 p=position;p+=normal*(sin(p.x*2.+uT*.8)*cos(p.y*2.+uT*.6)*sin(p.z*2.+uT*.7))*.13;vN=normalize(normalMatrix*normal);vP=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uT;uniform vec3 cA;uniform vec3 cB;varying vec3 vN;varying vec3 vP;void main(){float f=pow(1.-clamp(dot(normalize(vN),vec3(0.,0.,1.)),0.,1.),2.4);vec3 b=mix(cA,cB,smoothstep(-1.3,1.3,vP.y));b+=.1*sin(vP.y*3.+uT*1.4);gl_FragColor=vec4(mix(b,vec3(1.),f*.72),1.);}'});
+gr.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,12),cm));
+const sm=new THREE.MeshBasicMaterial({color:0x7c5cff,wireframe:true,transparent:true,opacity:.16,depthWrite:false});
+const sh=new THREE.Mesh(new THREE.IcosahedronGeometry(2.05,1),sm);gr.add(sh);
+const rA=new THREE.Mesh(new THREE.TorusGeometry(2.55,.007,8,180),new THREE.MeshBasicMaterial({color:0x7c5cff,transparent:true,opacity:.4,depthWrite:false}));rA.rotation.x=Math.PI/2.1;gr.add(rA);
+const rB=new THREE.Mesh(new THREE.TorusGeometry(2.95,.006,8,180),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:.28,depthWrite:false}));rB.rotation.set(Math.PI/1.7,.7,.4);gr.add(rB);
+const N=1200,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const r=2.4+Math.random()*2,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);pos[i*3]=r*Math.sin(p)*Math.cos(t);pos[i*3+1]=r*Math.cos(p);pos[i*3+2]=r*Math.sin(p)*Math.sin(t)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));gr.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.028,color:0x9fd8ff,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending})));
+const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(140,110,255,.55)');g.addColorStop(.5,'rgba(34,211,238,.1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+const glw=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glw.scale.setScalar(8);gr.add(glw);
+let bs=1,by=0;function um(){const vh=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*CZ;bs=Math.min(vh*cam.aspect*.72,vh*.42)/4.1;by=-vh*.2}um();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight,false);um()});
+let px=0,py=0,sx=0,sy=0;addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2},{passive:true});
+const clk=new THREE.Clock();(function run(){requestAnimationFrame(run);const t=clk.getElapsedTime(),p=Math.min(scrollY/innerHeight,1);if(p>1.05){cv.style.opacity='0';return}sx+=(px-sx)*.06;sy+=(py-sy)*.06;gr.rotation.y=t*.16+p*2.6+sx*.4;gr.rotation.x=Math.sin(t*.28)*.1+p*.4+sy*.2;gr.scale.setScalar(bs*(1-p*.32));gr.position.y=by+p*.85;sh.rotation.y=t*.22;sh.rotation.x=t*.14;rA.rotation.z=t*.3;rB.rotation.z=-t*.24;glw.material.opacity=(.85+Math.sin(t*1.4)*.12)*(1-p*.8);cm.uniforms.uT.value=t;cv.style.opacity=(Math.min(1,t/1.5)*Math.max(0,1-p*1.15)).toFixed(3);rd.render(sc,cam)})();
+if(hasG){gsap.timeline().fromTo('.badge',{y:20,opacity:0},{y:0,opacity:1,duration:.7},.1).to('.hero-title .li',{yPercent:0,duration:1,stagger:.1},.15).fromTo('.hero-sub',{y:20,opacity:0},{y:0,opacity:1,duration:.8},.55).fromTo('.hero-actions',{y:20,opacity:0},{y:0,opacity:1,duration:.8},.7);
+if(typeof ScrollTrigger!=='undefined'){gsap.utils.toArray('.reveal').forEach(e=>gsap.fromTo(e,{y:35,opacity:0},{y:0,opacity:1,duration:.9,scrollTrigger:{trigger:e,start:'top 88%',once:true}}));
+document.querySelectorAll('[data-count]').forEach(e=>{const n=parseFloat(e.dataset.count),d=+e.dataset.dec,p={v:0};ScrollTrigger.create({trigger:e,start:'top 90%',once:true,onEnter:()=>gsap.to(p,{v:n,duration:1.5,onUpdate:()=>e.textContent=p.v.toFixed(d)})})})}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===b.dataset.tab))});
+</script>
+</body>
+</html>
