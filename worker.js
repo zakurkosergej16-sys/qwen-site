@@ -54,7 +54,7 @@ export default {
           await sendMessage(env, chatId,
             `✅ <b>Промокод zatypko принят — скидка 50%!</b>\n\n` +
             `Оформление: ${REF_LINK}\n` +
-            `После оплаты напишите администратору @zakurkosergej16 для компенсации 50%.`
+            `После оплаты напишите администратору @glock_mef для компенсации 50%.`
           );
           if (env.ADMIN_CHAT_ID) {
             await sendMessage(env, env.ADMIN_CHAT_ID,
@@ -65,7 +65,7 @@ export default {
           await sendMessage(env, chatId,
             `✅ <b>Промокод belopyz принят — 3 дня бесплатно!</b>\n\n` +
             `Откройте сайт: ${SITE_LINK}\n` +
-            `Для активации напишите администратору @zakurkosergej16.`
+            `Для активации напишите администратору @glock_mef.`
           );
           if (env.ADMIN_CHAT_ID) {
             await sendMessage(env, env.ADMIN_CHAT_ID,
